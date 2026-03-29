@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Calculator - AI-Powered Compatibility Analysis</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/form.css">
+  <link rel="stylesheet" href="css/report.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- ========== Header ========== -->
+  <header class="header">
+    <h1 class="header__title">&hearts; Love Calculator</h1>
+    <div class="header__divider"></div>
+    <p class="header__subtitle">AI-Powered Compatibility Analysis</p>
+  </header>
+
+  <main>
+
+    <!-- ========== VIEW 1: Form ========== -->
+    <section id="form-view" class="view" data-view="form">
+      <form id="compatibility-form" novalidate>
+        <div class="form-columns">
+
+          <!-- ---- His Profile ---- -->
+          <div class="profile-column" data-profile="boy">
+            <h2 class="column-heading">His Profile</h2>
+
+            <!-- Basic Info -->
+            <fieldset class="form-section">
+              <legend>Basic Info</legend>
+
+              <div class="field">
+                <label for="boy-name">Name <span class="required">*</span></label>
+                <input type="text" id="boy-name" name="boy-name" required>
+              </div>
+
+              <div class="field">
+                <label for="boy-dob">Date of Birth <span class="required">*</span></label>
+                <input type="date" id="boy-dob" name="boy-dob" required>
+              </div>
+
+              <div class="field">
+                <label for="boy-birth-city">City of Birth <span class="required">*</span></label>
+                <input type="text" id="boy-birth-city" name="boy-birth-city" required>
+              </div>
+
+              <div class="field">
+                <label for="boy-grew-up-city">City They Grew Up In</label>
+                <input type="text" id="boy-grew-up-city" name="boy-grew-up-city">
+              </div>
+            </fieldset>
+
+            <!-- Personality -->
+            <details class="form-section collapsible" open>
+              <summary>Personality</summary>
+
+              <div class="field">
+                <label for="boy-social">Extrovert / Introvert / Ambivert</label>
+                <select id="boy-social" name="boy-social">
+                  <option value="">Select...</option>
+                  <option value="extrovert">Extrovert</option>
+                  <option value="introvert">Introvert</option>
+                  <option value="ambivert">Ambivert</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="boy-mbti">MBTI Type</label>
+                <select id="boy-mbti" name="boy-mbti">
+                  <option value="">Select...</option>
+                  <option value="INTJ">INTJ</option>
+                  <option value="INTP">INTP</option>
+                  <option value="ENTJ">ENTJ</option>
+                  <option value="ENTP">ENTP</option>
+                  <option value="INFJ">INFJ</option>
+                  <option value="INFP">INFP</option>
+                  <option value="ENFJ">ENFJ</option>
+                  <option value="ENFP">ENFP</option>
+                  <option value="ISTJ">ISTJ</option>
+                  <option value="ISFJ">ISFJ</option>
+                  <option value="ESTJ">ESTJ</option>
+                  <option value="ESFJ">ESFJ</option>
+                  <option value="ISTP">ISTP</option>
+                  <option value="ISFP">ISFP</option>
+                  <option value="ESTP">ESTP</option>
+                  <option value="ESFP">ESFP</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="boy-attachment">Attachment Style</label>
+                <select id="boy-attachment" name="boy-attachment">
+                  <option value="">Select...</option>
+                  <option value="secure">Secure</option>
+                  <option value="anxious">Anxious</option>
+                  <option value="avoidant">Avoidant</option>
+                  <option value="fearful-avoidant">Fearful-Avoidant</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="boy-love-language">Love Language</label>
+                <select id="boy-love-language" name="boy-love-language">
+                  <option value="">Select...</option>
+                  <option value="words-of-affirmation">Words of Affirmation</option>
+                  <option value="acts-of-service">Acts of Service</option>
+                  <option value="receiving-gifts">Receiving Gifts</option>
+                  <option value="quality-time">Quality Time</option>
+                  <option value="physical-touch">Physical Touch</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="boy-personality-desc">Personality Description</label>
+                <textarea id="boy-personality-desc" name="boy-personality-desc" rows="3" placeholder="A few words about their personality..."></textarea>
+              </div>
+            </details>
+
+            <!-- Background -->
+            <details class="form-section collapsible">
+              <summary>Background</summary>
+
+              <div class="field">
+                <label for="boy-schools">Schools</label>
+                <input type="text" id="boy-schools" name="boy-schools" placeholder="Comma-separated, e.g. Lincoln High, St. Mary's">
+              </div>
+
+              <div class="field">
+                <label for="boy-universities">Universities</label>
+                <input type="text" id="boy-universities" name="boy-universities" placeholder="Comma-separated, e.g. MIT, Stanford">
+              </div>
+
+              <div class="field">
+                <label for="boy-education">Highest Education</label>
+                <select id="boy-education" name="boy-education">
+                  <option value="">Select...</option>
+                  <option value="high-school">High School</option>
+                  <option value="bachelors">Bachelor's</option>
+                  <option value="masters">Master's</option>
+                  <option value="phd">PhD</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="boy-career">Career Field</label>
+                <input type="text" id="boy-career" name="boy-career">
+              </div>
+              <div class="field">
+                <label for="boy-income">Income</label>
+                <input type="text" id="boy-income" name="boy-income" placeholder="e.g. 5 LPA, $50,000, 80k">
+              </div>
+
+              <div class="field">
+                <label for="boy-religion">Religion</label>
+                <input type="text" id="boy-religion" name="boy-religion">
+              </div>
+
+              <div class="field">
+                <label for="boy-languages">Languages Spoken</label>
+                <input type="text" id="boy-languages" name="boy-languages" placeholder="Comma-separated, e.g. English, Spanish">
+              </div>
+            </details>
+
+            <!-- Family & Social -->
+            <details class="form-section collapsible">
+              <summary>Family &amp; Social</summary>
+
+              <div class="field">
+                <label for="boy-family-size">Number of Family Members</label>
+                <input type="number" id="boy-family-size" name="boy-family-size" min="1">
+              </div>
+
+              <div class="field">
+                <label for="boy-close-to">Who They're Close To</label>
+                <textarea id="boy-close-to" name="boy-close-to" rows="2"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="boy-hobbies">Hobbies</label>
+                <input type="text" id="boy-hobbies" name="boy-hobbies" placeholder="Comma-separated, e.g. hiking, cooking, gaming">
+              </div>
+
+              <div class="field">
+                <label for="boy-values">Core Values</label>
+                <input type="text" id="boy-values" name="boy-values" placeholder="Comma-separated, e.g. honesty, loyalty, ambition">
+              </div>
+
+              <div class="field">
+                <label for="boy-deal-breakers">Deal Breakers</label>
+                <input type="text" id="boy-deal-breakers" name="boy-deal-breakers" placeholder="Comma-separated, e.g. dishonesty, smoking">
+              </div>
+            </details>
+          </div>
+
+          <!-- ---- Her Profile ---- -->
+          <div class="profile-column" data-profile="girl">
+            <h2 class="column-heading">Her Profile</h2>
+
+            <!-- Basic Info -->
+            <fieldset class="form-section">
+              <legend>Basic Info</legend>
+
+              <div class="field">
+                <label for="girl-name">Name <span class="required">*</span></label>
+                <input type="text" id="girl-name" name="girl-name" required>
+              </div>
+
+              <div class="field">
+                <label for="girl-dob">Date of Birth <span class="required">*</span></label>
+                <input type="date" id="girl-dob" name="girl-dob" required>
+              </div>
+
+              <div class="field">
+                <label for="girl-birth-city">City of Birth <span class="required">*</span></label>
+                <input type="text" id="girl-birth-city" name="girl-birth-city" required>
+              </div>
+
+              <div class="field">
+                <label for="girl-grew-up-city">City They Grew Up In</label>
+                <input type="text" id="girl-grew-up-city" name="girl-grew-up-city">
+              </div>
+            </fieldset>
+
+            <!-- Personality -->
+            <details class="form-section collapsible" open>
+              <summary>Personality</summary>
+
+              <div class="field">
+                <label for="girl-social">Extrovert / Introvert / Ambivert</label>
+                <select id="girl-social" name="girl-social">
+                  <option value="">Select...</option>
+                  <option value="extrovert">Extrovert</option>
+                  <option value="introvert">Introvert</option>
+                  <option value="ambivert">Ambivert</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="girl-mbti">MBTI Type</label>
+                <select id="girl-mbti" name="girl-mbti">
+                  <option value="">Select...</option>
+                  <option value="INTJ">INTJ</option>
+                  <option value="INTP">INTP</option>
+                  <option value="ENTJ">ENTJ</option>
+                  <option value="ENTP">ENTP</option>
+                  <option value="INFJ">INFJ</option>
+                  <option value="INFP">INFP</option>
+                  <option value="ENFJ">ENFJ</option>
+                  <option value="ENFP">ENFP</option>
+                  <option value="ISTJ">ISTJ</option>
+                  <option value="ISFJ">ISFJ</option>
+                  <option value="ESTJ">ESTJ</option>
+                  <option value="ESFJ">ESFJ</option>
+                  <option value="ISTP">ISTP</option>
+                  <option value="ISFP">ISFP</option>
+                  <option value="ESTP">ESTP</option>
+                  <option value="ESFP">ESFP</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="girl-attachment">Attachment Style</label>
+                <select id="girl-attachment" name="girl-attachment">
+                  <option value="">Select...</option>
+                  <option value="secure">Secure</option>
+                  <option value="anxious">Anxious</option>
+                  <option value="avoidant">Avoidant</option>
+                  <option value="fearful-avoidant">Fearful-Avoidant</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="girl-love-language">Love Language</label>
+                <select id="girl-love-language" name="girl-love-language">
+                  <option value="">Select...</option>
+                  <option value="words-of-affirmation">Words of Affirmation</option>
+                  <option value="acts-of-service">Acts of Service</option>
+                  <option value="receiving-gifts">Receiving Gifts</option>
+                  <option value="quality-time">Quality Time</option>
+                  <option value="physical-touch">Physical Touch</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="girl-personality-desc">Personality Description</label>
+                <textarea id="girl-personality-desc" name="girl-personality-desc" rows="3" placeholder="A few words about their personality..."></textarea>
+              </div>
+            </details>
+
+            <!-- Background -->
+            <details class="form-section collapsible">
+              <summary>Background</summary>
+
+              <div class="field">
+                <label for="girl-schools">Schools</label>
+                <input type="text" id="girl-schools" name="girl-schools" placeholder="Comma-separated, e.g. Lincoln High, St. Mary's">
+              </div>
+
+              <div class="field">
+                <label for="girl-universities">Universities</label>
+                <input type="text" id="girl-universities" name="girl-universities" placeholder="Comma-separated, e.g. MIT, Stanford">
+              </div>
+
+              <div class="field">
+                <label for="girl-education">Highest Education</label>
+                <select id="girl-education" name="girl-education">
+                  <option value="">Select...</option>
+                  <option value="high-school">High School</option>
+                  <option value="bachelors">Bachelor's</option>
+                  <option value="masters">Master's</option>
+                  <option value="phd">PhD</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="girl-career">Career Field</label>
+                <input type="text" id="girl-career" name="girl-career">
+              </div>
+              <div class="field">
+                <label for="girl-income">Income</label>
+                <input type="text" id="girl-income" name="girl-income" placeholder="e.g. 5 LPA, $50,000, 80k">
+              </div>
+
+              <div class="field">
+                <label for="girl-religion">Religion</label>
+                <input type="text" id="girl-religion" name="girl-religion">
+              </div>
+
+              <div class="field">
+                <label for="girl-languages">Languages Spoken</label>
+                <input type="text" id="girl-languages" name="girl-languages" placeholder="Comma-separated, e.g. English, Spanish">
+              </div>
+            </details>
+
+            <!-- Family & Social -->
+            <details class="form-section collapsible">
+              <summary>Family &amp; Social</summary>
+
+              <div class="field">
+                <label for="girl-family-size">Number of Family Members</label>
+                <input type="number" id="girl-family-size" name="girl-family-size" min="1">
+              </div>
+
+              <div class="field">
+                <label for="girl-close-to">Who They're Close To</label>
+                <textarea id="girl-close-to" name="girl-close-to" rows="2"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="girl-hobbies">Hobbies</label>
+                <input type="text" id="girl-hobbies" name="girl-hobbies" placeholder="Comma-separated, e.g. hiking, cooking, gaming">
+              </div>
+
+              <div class="field">
+                <label for="girl-values">Core Values</label>
+                <input type="text" id="girl-values" name="girl-values" placeholder="Comma-separated, e.g. honesty, loyalty, ambition">
+              </div>
+
+              <div class="field">
+                <label for="girl-deal-breakers">Deal Breakers</label>
+                <input type="text" id="girl-deal-breakers" name="girl-deal-breakers" placeholder="Comma-separated, e.g. dishonesty, smoking">
+              </div>
+            </details>
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="analyze-btn" class="btn-primary">
+            &hearts; Analyze Compatibility
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========== VIEW 2: Progress ========== -->
+    <section id="progress-view" class="view hidden" data-view="progress">
+
+      <div class="progress-header">
+        <h2 id="phase-label" class="phase-label">Debate Phase</h2>
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-label" id="progress-text">0 / 21 agents complete</span>
+        </div>
+      </div>
+
+      <!-- Debate Agents -->
+      <div class="agent-group">
+        <h3 class="agent-group-label">Debate Agents</h3>
+        <div class="agent-grid" id="debate-agents-grid">
+          <div class="agent-card waiting" data-agent="Astrology Analyst">
+            <span class="agent-name">Astrology Analyst</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Psychology Expert">
+            <span class="agent-name">Psychology Expert</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Cultural Analyst">
+            <span class="agent-name">Cultural Analyst</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Family Dynamics Expert">
+            <span class="agent-name">Family Dynamics Expert</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Communication Analyst">
+            <span class="agent-name">Communication Analyst</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Lifestyle Checker">
+            <span class="agent-name">Lifestyle Checker</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Intellectual Match Analyst">
+            <span class="agent-name">Intellectual Match Analyst</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Geographic Analyst">
+            <span class="agent-name">Geographic Analyst</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="MBTI Specialist">
+            <span class="agent-name">MBTI Specialist</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Values Analyst">
+            <span class="agent-name">Values Analyst</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Emotional Intelligence Assessor">
+            <span class="agent-name">Emotional Intelligence Assessor</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Social Dynamics Expert">
+            <span class="agent-name">Social Dynamics Expert</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Conflict Resolution Predictor">
+            <span class="agent-name">Conflict Resolution Predictor</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Long-term Sustainability Analyst">
+            <span class="agent-name">Long-term Sustainability Analyst</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Chemistry Predictor">
+            <span class="agent-name">Chemistry Predictor</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Observer Agents -->
+      <div class="agent-group">
+        <h3 class="agent-group-label">Observer Agents</h3>
+        <div class="agent-grid" id="observer-agents-grid">
+          <div class="agent-card waiting" data-agent="Pattern Synthesizer">
+            <span class="agent-name">Pattern Synthesizer</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Devil's Advocate">
+            <span class="agent-name">Devil's Advocate</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Blind Spot Detector">
+            <span class="agent-name">Blind Spot Detector</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Quantitative Scorer">
+            <span class="agent-name">Quantitative Scorer</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+          <div class="agent-card waiting" data-agent="Risk Assessor">
+            <span class="agent-name">Risk Assessor</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orchestrator -->
+      <div class="agent-group">
+        <h3 class="agent-group-label">Orchestrator</h3>
+        <div class="agent-grid" id="orchestrator-grid">
+          <div class="agent-card agent-card--orchestrator waiting" data-agent="Orchestrator">
+            <span class="agent-name">Final Orchestrator</span>
+            <span class="agent-status">Waiting...</span>
+            <span class="agent-score"></span>
+            <p class="agent-summary"></p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========== VIEW 3: Report ========== -->
+    <section id="report-view" class="view hidden" data-view="report">
+
+      <!-- Hero -->
+      <div class="report-hero">
+        <div class="hero-names">
+          <span class="hero-name" id="report-boy-name"></span>
+          <span class="hero-heart">&hearts;</span>
+          <span class="hero-name" id="report-girl-name"></span>
+        </div>
+        <div class="hero-score-display">
+          <span class="hero-score" id="score-value">0</span>
+          <span class="hero-score-label">Compatibility Score</span>
+        </div>
+        <p class="hero-summary" id="fun-summary"></p>
+      </div>
+
+      <!-- Radar Chart -->
+      <div class="report-section report-chart-section">
+        <h3>Compatibility Breakdown</h3>
+        <div class="chart-container">
+          <canvas id="radar-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Category Scores -->
+      <div class="report-section" id="category-scores-section">
+        <h3>Category Scores</h3>
+        <div class="score-cards-grid" id="category-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Strengths -->
+      <div class="report-section report-strengths">
+        <h3>Strengths</h3>
+        <ul class="insight-list insight-list--green" id="strengths-list">
+          <!-- Populated by JS -->
+        </ul>
+      </div>
+
+      <!-- Challenges -->
+      <div class="report-section report-challenges">
+        <h3>Challenges</h3>
+        <ul class="insight-list insight-list--amber" id="challenges-list">
+          <!-- Populated by JS -->
+        </ul>
+      </div>
+
+      <!-- Advice -->
+      <div class="report-section report-advice">
+        <h3>Advice</h3>
+        <ul class="insight-list insight-list--blue" id="advice-list">
+          <!-- Populated by JS -->
+        </ul>
+      </div>
+
+      <!-- Risk Factors -->
+      <details class="report-section report-risks">
+        <summary><h3>Risk Factors</h3></summary>
+        <ul class="insight-list insight-list--red" id="risks-list">
+          <!-- Populated by JS -->
+        </ul>
+      </details>
+
+      <!-- Detailed Agent Perspectives -->
+      <details class="report-section report-agent-perspectives">
+        <summary><h3>Detailed Agent Perspectives</h3></summary>
+        <div class="accordion" id="perspectives-list">
+          <!-- Populated by JS -->
+        </div>
+      </details>
+
+      <!-- Observer Insights -->
+      <details class="report-section report-observer-insights">
+        <summary><h3>Observer Insights</h3></summary>
+        <div class="accordion" id="observers-list">
+          <!-- Populated by JS -->
+        </div>
+      </details>
+
+      <!-- Restart -->
+      <div class="report-actions">
+        <button type="button" id="try-again-btn" class="btn-primary">
+          &hearts; Try Another Couple
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/agents.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>
